@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Deuda Invisible del Cuidado — Colombia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+:root {
+  --cream:  #F6F1E7;
+  --cream2: #EDE8DC;
+  --cream3: #E4DDD0;
+  --ink:    #18160F;
+  --ink2:   #2E2B22;
+  --ink3:   #5C5749;
+  --ink4:   #8C8679;
+  --rule:   rgba(24,22,15,0.10);
+  --rule2:  rgba(24,22,15,0.18);
+  --red:    #B83232;
+  --orange: #C96B1A;
+  --teal:   #1E6E5C;
+  --gold:   #7A5C0A;
+  --fd: 'Playfair Display', Georgia, serif;
+  --fs: 'Source Serif 4', Georgia, serif;
+  --fm: 'DM Mono', 'Courier New', monospace;
+}
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; font-size:16px; }
+body { background:var(--cream); color:var(--ink); font-family:var(--fs); -webkit-font-smoothing:antialiased; }
+
+/* ── HERO ── */
+.hero { padding:68px 60px 52px; border-bottom:2px solid var(--ink); }
+.kicker {
+  font-family:var(--fm); font-size:10px; letter-spacing:3.5px; text-transform:uppercase;
+  color:var(--red); margin-bottom:22px; display:flex; align-items:center; gap:14px;
+}
+.kicker::before { content:''; width:28px; height:1px; background:var(--red); flex-shrink:0; }
+h1 {
+  font-family:var(--fd); font-size:clamp(2.8rem,5vw,4.4rem); font-weight:900;
+  line-height:1.06; letter-spacing:-0.025em; margin-bottom:22px; max-width:860px; color:var(--ink);
+}
+h1 em { font-style:italic; color:var(--red); }
+.hero-lead {
+  font-family:var(--fs); font-size:17.5px; color:var(--ink2);
+  max-width:700px; line-height:1.72; margin-bottom:38px;
+}
+.hero-meta {
+  display:flex; gap:36px; flex-wrap:wrap; padding-top:28px; border-top:1px solid var(--rule2);
+}
+.meta-item { display:flex; flex-direction:column; gap:3px; }
+.meta-label { font-family:var(--fm); font-size:9px; letter-spacing:2.5px; text-transform:uppercase; color:var(--ink4); }
+.meta-value { font-family:var(--fm); font-size:11px; color:var(--ink2); }
+
+/* ── STAT STRIP ── */
+.stats { display:grid; grid-template-columns:repeat(3,1fr); background:var(--ink); }
+.stat { padding:36px 44px; border-right:1px solid rgba(246,241,231,0.08); display:flex; flex-direction:column; gap:8px; }
+.stat:last-child { border-right:none; }
+.stat-n { font-family:var(--fd); font-size:3.8rem; font-weight:900; color:var(--red); line-height:1; }
+.stat-l { font-family:var(--fm); font-size:9.5px; letter-spacing:2.5px; text-transform:uppercase; color:rgba(246,241,231,0.38); }
+.stat-d { font-size:13.5px; color:rgba(246,241,231,0.68); line-height:1.65; }
+
+/* ── SECTIONS ── */
+.sec { padding:60px 60px 0; }
+.sec-inner { max-width:1100px; margin:0 auto; }
+.sec-divider { border-top:1px solid var(--rule2); padding-top:60px; margin-bottom:60px; }
+.sec-kicker { font-family:var(--fm); font-size:9.5px; letter-spacing:3px; text-transform:uppercase; color:var(--ink4); margin-bottom:12px; }
+.act-kicker {
+  display:flex; align-items:center; gap:12px; margin-bottom:14px;
+}
+.act-tag {
+  background:var(--red); color:white; font-family:var(--fm); font-size:9px;
+  font-weight:500; letter-spacing:1.5px; padding:4px 10px; text-transform:uppercase;
+}
+.act-label { font-family:var(--fm); font-size:9.5px; letter-spacing:2.5px; text-transform:uppercase; color:var(--ink4); }
+h2 {
+  font-family:var(--fd); font-size:clamp(1.7rem,3vw,2.5rem); font-weight:700;
+  line-height:1.12; color:var(--ink); margin-bottom:14px;
+}
+h2 em { font-style:italic; color:var(--red); }
+.lead { font-size:15.5px; color:var(--ink2); max-width:740px; line-height:1.78; margin-bottom:36px; }
+.lead strong { color:var(--ink); font-weight:600; }
+
+/* ── CONTEXT GRID ── */
+.ctx-grid { display:grid; grid-template-columns:repeat(3,1fr); border:1px solid var(--rule2); margin-top:40px; margin-bottom:60px; }
+.ctx-cell { padding:28px 24px; border-right:1px solid var(--rule2); }
+.ctx-cell:last-child { border-right:none; }
+.ctx-num { font-family:var(--fd); font-size:2.2rem; font-weight:700; color:var(--ink); line-height:1; margin-bottom:8px; }
+.ctx-num em { font-style:normal; color:var(--red); }
+.ctx-label { font-family:var(--fm); font-size:10px; letter-spacing:1px; text-transform:uppercase; color:var(--ink3); line-height:1.5; }
+
+/* ── CALCULADORA ── */
+.calc-grid { display:grid; grid-template-columns:1fr 1fr; gap:52px; padding-bottom:60px; }
+
+/* Form left */
+.calc-intro { font-size:15px; color:var(--ink2); line-height:1.7; margin-bottom:32px; }
+
+.question-block { margin-bottom:28px; }
+.q-label {
+  font-family:var(--fm); font-size:10px; letter-spacing:1.5px; text-transform:uppercase;
+  color:var(--ink3); margin-bottom:6px; display:block;
+}
+.q-human { font-family:var(--fd); font-size:18px; font-weight:700; color:var(--ink); margin-bottom:4px; line-height:1.2; }
+.q-sub { font-size:13px; color:var(--ink4); font-style:italic; margin-bottom:12px; }
+
+.range-wrap { position:relative; }
+input[type=range] {
+  width:100%; accent-color:var(--red); cursor:pointer; height:4px;
+  background:linear-gradient(to right, var(--red) 0%, var(--cream3) 0%);
+}
+.range-display {
+  display:flex; justify-content:space-between; align-items:baseline; margin-top:6px;
+}
+.range-val { font-family:var(--fd); font-size:22px; font-weight:700; color:var(--ink); }
+.range-unit { font-family:var(--fm); font-size:10px; letter-spacing:1px; text-transform:uppercase; color:var(--ink4); }
+
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+
+select.form-control, input.form-control {
+  width:100%; background:white; border:1.5px solid var(--rule2); padding:10px 14px;
+  font-family:var(--fs); font-size:15px; color:var(--ink); outline:none;
+  transition:border-color 0.2s; appearance:none; border-radius:0;
+}
+select.form-control {
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235C5749' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right 14px center; background-color:white;
+  padding-right:36px; cursor:pointer;
+}
+select.form-control:focus, input.form-control:focus { border-color:var(--ink); }
+
+.calc-btn {
+  width:100%; padding:16px 24px; background:var(--ink); color:var(--cream);
+  border:none; font-family:var(--fm); font-size:11px; letter-spacing:2.5px;
+  text-transform:uppercase; cursor:pointer; margin-top:12px; transition:background 0.2s;
+}
+.calc-btn:hover { background:var(--red); }
+
+/* Result panel right */
+.result-panel { position:sticky; top:20px; align-self:start; }
+.result-box {
+  border:2px solid var(--ink); background:white; padding:36px; min-height:380px;
+  display:flex; flex-direction:column; justify-content:center;
+}
+.result-prompt { text-align:center; color:var(--ink4); font-style:italic; font-size:15px; line-height:1.6; }
+.result-content { display:none; }
+.result-content.show { display:block; }
+
+.res-main-num {
+  font-family:var(--fd); font-size:clamp(2.4rem,4vw,3.5rem); font-weight:900;
+  color:var(--red); line-height:1; margin-bottom:4px;
+}
+.res-main-label {
+  font-family:var(--fm); font-size:9.5px; letter-spacing:2px; text-transform:uppercase;
+  color:var(--ink4); margin-bottom:28px;
+}
+.res-rows { border-top:1px solid var(--rule2); }
+.res-row {
+  display:flex; justify-content:space-between; align-items:baseline;
+  padding:10px 0; border-bottom:1px solid var(--rule);
+}
+.res-row-label { font-family:var(--fm); font-size:10px; letter-spacing:0.5px; text-transform:uppercase; color:var(--ink3); }
+.res-row-val { font-family:var(--fd); font-size:18px; font-weight:700; color:var(--ink); }
+.res-row-val.accent { color:var(--red); }
+.res-note { font-size:12px; color:var(--ink4); margin-top:16px; line-height:1.6; font-style:italic; }
+
+/* Share card actions */
+.share-actions { margin-top:20px; display:flex; gap:10px; }
+.share-btn {
+  flex:1; padding:10px 12px; border:1.5px solid var(--rule2); background:var(--cream);
+  font-family:var(--fm); font-size:9px; letter-spacing:1.5px; text-transform:uppercase;
+  cursor:pointer; color:var(--ink3); transition:all 0.2s; text-align:center;
+}
+.share-btn:hover { border-color:var(--ink); color:var(--ink); }
+.share-btn.primary { background:var(--ink); color:var(--cream); border-color:var(--ink); }
+.share-btn.primary:hover { background:var(--red); border-color:var(--red); }
+
+/* ── SHARE CARD 9:16 — Imagen 1: número gigante + isotype + texto mínimo ── */
+.share-card-wrap { position:fixed; left:-9999px; top:-9999px; }
+
+#share-card {
+  width:608px; height:1080px;
+  background:var(--cream);
+  display:flex; flex-direction:column;
+  font-family:var(--fs); position:relative; overflow:hidden;
+}
+
+/* Franja superior roja — marca editorial */
+.sc-stripe {
+  height:8px; background:var(--red); flex-shrink:0;
+}
+
+/* Isotype tipográfico en marca de agua */
+.sc-watermark {
+  position:absolute;
+  right:-40px; top: 80px;
+  font-family:var(--fd); font-weight:900;
+  font-size:480px; line-height:1;
+  color:rgba(24,22,15,0.04);
+  pointer-events:none; user-select:none;
+  letter-spacing:-20px;
+}
+
+/* Zona principal: número + label */
+.sc-main-zone {
+  flex:1; padding:52px 56px 32px;
+  display:flex; flex-direction:column;
+  justify-content:flex-end;
+  position:relative; z-index:1;
+}
+.sc-eyebrow {
+  font-family:var(--fm); font-size:10px; letter-spacing:3px; text-transform:uppercase;
+  color:var(--red); margin-bottom:24px;
+  display:flex; align-items:center; gap:12px;
+}
+.sc-eyebrow::before { content:''; width:24px; height:2px; background:var(--red); flex-shrink:0; }
+
+.sc-main-num {
+  font-family:var(--fd); font-weight:900; line-height:0.82;
+  color:var(--ink); letter-spacing:-3px;
+  font-size:104px;
+  margin-bottom:16px;
+}
+.sc-main-label {
+  font-family:var(--fm); font-size:11px; letter-spacing:2.5px; text-transform:uppercase;
+  color:var(--ink4); margin-bottom:40px;
+}
+
+/* Dato secundario: acumulado */
+.sc-secondary {
+  border-top:2px solid var(--ink); padding-top:24px; margin-bottom:0;
+}
+.sc-secondary-label {
+  font-family:var(--fm); font-size:9px; letter-spacing:2.5px; text-transform:uppercase;
+  color:var(--ink4); margin-bottom:8px;
+}
+.sc-secondary-num {
+  font-family:var(--fd); font-weight:900; font-size:48px;
+  color:var(--red); line-height:1; letter-spacing:-1px;
+}
+.sc-secondary-sub {
+  font-family:var(--fm); font-size:10px; letter-spacing:1px;
+  color:var(--ink3); margin-top:4px;
+}
+
+/* Zona de contexto — franja oscura al pie */
+.sc-context-zone {
+  background:var(--ink); padding:28px 56px 24px;
+  flex-shrink:0;
+}
+.sc-context-label {
+  font-family:var(--fm); font-size:9px; letter-spacing:2.5px; text-transform:uppercase;
+  color:var(--red); margin-bottom:10px;
+}
+.sc-context-text {
+  font-size:14px; color:rgba(246,241,231,0.6); line-height:1.6;
+}
+.sc-context-text strong { color:#F6F1E7; }
+
+/* Footer firma */
+.sc-foot {
+  background:var(--ink); padding:0 56px 28px;
+  display:flex; justify-content:space-between; align-items:flex-end;
+  border-top:1px solid rgba(246,241,231,0.08); flex-shrink:0;
+}
+.sc-source { font-family:var(--fm); font-size:9px; color:rgba(246,241,231,0.22); line-height:1.6; }
+.sc-logo { font-family:var(--fd); font-size:11px; font-weight:700; color:rgba(246,241,231,0.4); text-align:right; line-height:1.5; }
+
+/* Share invite panel */
+.share-invite {
+  background:var(--cream2); border:1.5px solid var(--rule2);
+  padding:20px 24px; margin-top:16px;
+}
+.share-invite-title {
+  font-family:var(--fd); font-size:16px; font-weight:700; color:var(--ink); margin-bottom:6px;
+}
+.share-invite-sub { font-size:13px; color:var(--ink3); line-height:1.6; margin-bottom:16px; }
+.share-actions { display:flex; gap:10px; }
+.share-btn {
+  flex:1; padding:11px 12px; border:1.5px solid var(--rule2); background:var(--cream);
+  font-family:var(--fm); font-size:9px; letter-spacing:1.5px; text-transform:uppercase;
+  cursor:pointer; color:var(--ink3); transition:all 0.2s; text-align:center;
+}
+.share-btn:hover { border-color:var(--ink); color:var(--ink); }
+.share-btn.primary { background:var(--ink); color:var(--cream); border-color:var(--ink); }
+.share-btn.primary:hover { background:var(--red); border-color:var(--red); }
+
+/* ── ACTO 2 ── */
+.agg-layout { display:grid; grid-template-columns:1fr 1fr; gap:52px; padding-bottom:60px; }
+
+.big-block { margin-bottom:32px; border-left:4px solid var(--red); padding-left:24px; }
+.big-block .num { font-family:var(--fd); font-size:clamp(2.4rem,4vw,3.4rem); font-weight:900; color:var(--ink); line-height:1; margin-bottom:6px; }
+.big-block .num em { color:var(--red); font-style:normal; }
+.big-block .lbl { font-family:var(--fm); font-size:10px; letter-spacing:1.5px; text-transform:uppercase; color:var(--ink3); line-height:1.5; }
+
+.bridge-box { background:var(--cream3); border:1px solid var(--rule2); padding:24px; margin-top:8px; }
+.bridge-label { font-family:var(--fm); font-size:9.5px; letter-spacing:2px; text-transform:uppercase; color:var(--ink3); margin-bottom:10px; }
+.bridge-text { font-size:15px; color:var(--ink2); line-height:1.7; }
+.bridge-text strong { color:var(--red); font-weight:700; }
+
+.cbar-chart { }
+.cbar-title { font-family:var(--fm); font-size:9.5px; letter-spacing:2px; text-transform:uppercase; color:var(--ink4); margin-bottom:20px; }
+
+/* Equivalencias Acto II */
+.equiv-grid { display:grid; grid-template-columns:1fr 1fr; gap:0; border:1px solid var(--rule2); }
+.equiv-item { padding:20px 20px; border-right:1px solid var(--rule2); border-bottom:1px solid var(--rule2); }
+.equiv-item:nth-child(even) { border-right:none; }
+.equiv-item:nth-child(3), .equiv-item:nth-child(4) { border-bottom:none; }
+.equiv-num { font-family:var(--fd); font-size:2rem; font-weight:900; color:var(--red); line-height:1; margin-bottom:6px; }
+.equiv-label { font-size:13px; color:var(--ink); line-height:1.5; font-weight:600; margin-bottom:4px; }
+.equiv-note { font-family:var(--fm); font-size:10px; color:var(--ink4); line-height:1.5; }
+.cbar-item { margin-bottom:18px; }
+.cbar-head { display:flex; justify-content:space-between; margin-bottom:5px; }
+.cbar-name { font-family:var(--fm); font-size:11px; letter-spacing:0.5px; text-transform:uppercase; color:var(--ink2); }
+.cbar-val { font-family:var(--fd); font-size:13px; font-weight:700; color:var(--ink); }
+.cbar-track { height:5px; background:var(--cream3); }
+.cbar-fill { height:100%; transition:width 1s ease; }
+
+/* ── ACTO 3 ── */
+.forces-grid { display:grid; grid-template-columns:repeat(3,1fr); border:1px solid var(--rule2); margin:32px 0; }
+.force-cell { padding:28px 24px; border-right:1px solid var(--rule2); }
+.force-cell:last-child { border-right:none; }
+.force-arrow { font-family:var(--fd); font-size:2.2rem; font-weight:900; line-height:1; margin-bottom:10px; }
+.force-arrow.up { color:var(--red); }
+.force-arrow.dn { color:var(--orange); }
+.force-title { font-family:var(--fm); font-size:10px; letter-spacing:1.5px; text-transform:uppercase; color:var(--ink3); margin-bottom:8px; }
+.force-desc { font-size:14px; color:var(--ink2); line-height:1.65; }
+
+.proj-wrap { margin:40px 0 32px; }
+.chart-label { font-family:var(--fm); font-size:9.5px; letter-spacing:2px; text-transform:uppercase; color:var(--ink4); margin-bottom:16px; }
+
+.proj-totals { display:grid; grid-template-columns:repeat(3,1fr); border:1px solid var(--rule2); margin-bottom:52px; }
+.pt-cell { padding:24px 28px; border-right:1px solid var(--rule2); }
+.pt-cell:last-child { border-right:none; }
+.pt-year { font-family:var(--fm); font-size:9.5px; letter-spacing:2px; text-transform:uppercase; color:var(--ink4); margin-bottom:10px; }
+.pt-num { font-family:var(--fd); font-size:2rem; font-weight:900; color:var(--red); line-height:1; margin-bottom:4px; }
+.pt-desc { font-size:12px; color:var(--ink3); line-height:1.5; }
+
+/* ── DEPT EXPLORER ── */
+.dept-section-title { margin-bottom:16px; }
+.dept-lead { font-size:15px; color:var(--ink2); line-height:1.7; margin-bottom:28px; max-width:680px; }
+
+.dept-explorer { border:1.5px solid var(--rule2); margin-bottom:60px; }
+.dept-head {
+  display:flex; align-items:center; gap:24px; padding:18px 24px;
+  border-bottom:1.5px solid var(--rule2); background:var(--cream2); flex-wrap:wrap;
+}
+.dept-head label { font-family:var(--fm); font-size:10px; letter-spacing:2px; text-transform:uppercase; color:var(--ink4); white-space:nowrap; }
+#dept-select {
+  flex:1; min-width:200px; background:white; border:1.5px solid var(--rule2); padding:9px 36px 9px 12px;
+  font-family:var(--fs); font-size:15px; color:var(--ink); outline:none; appearance:none; border-radius:0; cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235C5749' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right 12px center;
+}
+#dept-select:focus { border-color:var(--ink); }
+
+.dept-body { display:grid; grid-template-columns:1fr 1fr; }
+.dept-ive-panel {
+  padding:28px; border-right:1.5px solid var(--rule2); background:var(--cream2);
+}
+.dept-proj-panel { padding:28px; }
+
+/* IVE panel */
+.ive-placeholder { color:var(--ink4); font-style:italic; font-size:14px; padding-top:20px; }
+.ive-top { margin-bottom:24px; }
+.ive-name { font-family:var(--fd); font-size:1.6rem; font-weight:700; color:var(--ink); margin-bottom:8px; }
+.ive-badge {
+  display:inline-block; padding:4px 12px; font-family:var(--fm); font-size:9px;
+  letter-spacing:1.5px; text-transform:uppercase; margin-bottom:16px;
+}
+.ive-badge.bc { background:rgba(184,50,50,0.1); color:#B83232; }
+.ive-badge.bt { background:rgba(201,107,26,0.1); color:#C96B1A; }
+.ive-badge.bj { background:rgba(30,110,92,0.1); color:#1E6E5C; }
+.ive-badge.bv { background:rgba(122,92,10,0.1); color:#7A5C0A; }
+
+.ive-score-row { display:flex; gap:0; margin-bottom:20px; }
+.ive-score-block { flex:1; padding:16px 20px; background:var(--ink); }
+.ive-score-block:first-child { margin-right:2px; }
+.ive-score-lbl { font-family:var(--fm); font-size:9px; letter-spacing:2px; text-transform:uppercase; color:rgba(246,241,231,0.4); margin-bottom:4px; }
+.ive-score-num { font-family:var(--fd); font-size:2rem; font-weight:900; color:var(--red); line-height:1; }
+.ive-score-sub { font-family:var(--fm); font-size:10px; color:rgba(246,241,231,0.5); margin-top:2px; }
+
+.ive-bars { }
+.ive-bar-item { margin-bottom:12px; }
+.ive-bar-head { display:flex; justify-content:space-between; margin-bottom:4px; }
+.ive-bar-name { font-family:var(--fm); font-size:10px; letter-spacing:0.5px; text-transform:uppercase; color:var(--ink3); }
+.ive-bar-val { font-family:var(--fd); font-size:13px; font-weight:700; color:var(--ink); }
+.ive-bar-track { height:4px; background:var(--cream3); }
+.ive-bar-fill { height:100%; background:var(--orange); transition:width 0.6s ease; }
+
+.ive-insight { font-size:13px; color:var(--ink2); line-height:1.7; margin-top:20px; padding-top:20px; border-top:1px solid var(--rule2); font-style:italic; }
+
+/* Proj panel */
+.proj-yr-label { font-family:var(--fm); font-size:9.5px; letter-spacing:2px; text-transform:uppercase; color:var(--ink4); margin-bottom:16px; margin-top:24px; }
+.proj-yr-label:first-child { margin-top:0; }
+.proj-yr-rows { }
+.proj-yr-row { display:flex; justify-content:space-between; align-items:baseline; padding:8px 0; border-bottom:1px solid var(--rule); }
+.proj-yr-row:last-of-type { border-bottom:none; }
+.proj-yr-row-lbl { font-family:var(--fm); font-size:10px; letter-spacing:0.5px; text-transform:uppercase; color:var(--ink3); }
+.proj-yr-row-val { font-family:var(--fd); font-size:17px; font-weight:700; color:var(--ink); }
+.proj-yr-row-val.accent { color:var(--red); }
+.proj-cost-block { margin-top:16px; padding-top:16px; border-top:2px solid var(--ink); }
+.proj-cost-lbl { font-family:var(--fm); font-size:9px; letter-spacing:1.5px; text-transform:uppercase; color:var(--ink4); margin-bottom:4px; }
+.proj-cost-num { font-family:var(--fd); font-size:1.8rem; font-weight:900; color:var(--red); line-height:1; }
+
+/* Separator between year panels */
+.proj-yr-sep { border-top:1px solid var(--rule2); margin:20px 0; }
+
+/* ── METODOLOGÍA ── */
+.meto-toggle {
+  display:flex; align-items:center; justify-content:space-between;
+  cursor:pointer; user-select:none; margin-bottom:0;
+}
+.meto-toggle h2 { margin-bottom:0; }
+.meto-icon { font-family:var(--fm); font-size:10px; letter-spacing:1.5px; text-transform:uppercase; color:var(--ink4); white-space:nowrap; margin-left:24px; }
+.meto-body { display:none; margin-top:32px; padding-bottom:60px; }
+.meto-body.open { display:block; }
+.meto-grid { display:grid; grid-template-columns:1fr 1fr; gap:36px; margin-top:24px; }
+.meto-block h4 { font-family:var(--fm); font-size:10px; letter-spacing:2px; text-transform:uppercase; color:var(--ink3); margin-bottom:12px; }
+.meto-block p { font-size:14px; color:var(--ink2); line-height:1.75; margin-bottom:10px; }
+.tariff-table { width:100%; border-collapse:collapse; margin-top:16px; font-size:13px; }
+.tariff-table th { font-family:var(--fm); font-size:9px; letter-spacing:1px; text-transform:uppercase; color:var(--ink3); text-align:left; padding:6px 8px; border-bottom:1px solid var(--rule2); }
+.tariff-table td { padding:8px; border-bottom:1px solid var(--rule); color:var(--ink2); }
+.tariff-table td:last-child { font-family:var(--fm); font-weight:500; color:var(--ink); text-align:right; }
+
+/* ── FOOTER ── */
+footer { padding:40px 60px; border-top:1px solid var(--rule2); }
+footer p { font-family:var(--fm); font-size:9.5px; color:var(--ink4); line-height:1.7; }
+footer .cierre { text-align:right; margin-top:12px; font-style:italic; color:var(--ink3); }
+
+/* ── RESPONSIVE ── */
+@media (max-width:760px) {
+  .hero, .sec, footer { padding-left:24px; padding-right:24px; }
+  .stats, .ctx-grid, .agg-layout, .calc-grid, .forces-grid, .proj-totals, .dept-body { grid-template-columns:1fr; }
+  .dept-ive-panel { border-right:none; border-bottom:1.5px solid var(--rule2); }
+  .meto-grid { grid-template-columns:1fr; }
+  .result-panel { position:relative; top:0; }
+  .share-actions { flex-direction:column; }
+}
+/* ── ANIMACIONES ── */
+
+/* Fade-up entrada */
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(24px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity:0; }
+  to   { opacity:1; }
+}
+@keyframes scaleIn {
+  from { opacity:0; transform:scaleX(0); }
+  to   { opacity:1; transform:scaleX(1); }
+}
+@keyframes countPulse {
+  0%   { transform:scale(1); }
+  50%  { transform:scale(1.04); }
+  100% { transform:scale(1); }
+}
+
+/* Hero entra escalonado */
+.hero .kicker  { animation: fadeUp 0.6s ease both; animation-delay: 0.1s; opacity:0; }
+.hero h1       { animation: fadeUp 0.7s ease both; animation-delay: 0.25s; opacity:0; }
+.hero-lead     { animation: fadeUp 0.7s ease both; animation-delay: 0.4s; opacity:0; }
+.hero-meta     { animation: fadeUp 0.6s ease both; animation-delay: 0.55s; opacity:0; }
+
+/* Stats strip: cada número entra con retraso */
+.stat:nth-child(1) { animation: fadeUp 0.6s ease both; animation-delay: 0.7s; opacity:0; }
+.stat:nth-child(2) { animation: fadeUp 0.6s ease both; animation-delay: 0.85s; opacity:0; }
+.stat:nth-child(3) { animation: fadeUp 0.6s ease both; animation-delay: 1.0s; opacity:0; }
+
+/* Elementos que se animan al entrar en viewport (clase añadida por JS) */
+.anim-ready { opacity:0; transform:translateY(20px); transition: opacity 0.65s ease, transform 0.65s ease; }
+.anim-ready.anim-in { opacity:1; transform:translateY(0); }
+.anim-ready.delay-1 { transition-delay: 0.1s; }
+.anim-ready.delay-2 { transition-delay: 0.2s; }
+.anim-ready.delay-3 { transition-delay: 0.3s; }
+.anim-ready.delay-4 { transition-delay: 0.4s; }
+
+/* Barras animadas */
+.cbar-fill { width:0 !important; transition: width 1.2s cubic-bezier(0.4,0,0.2,1); }
+.cbar-fill.bar-in { width:var(--bar-w) !important; }
+
+/* IVE bars en el explorador */
+.ive-bar-fill { width:0 !important; transition: width 0.8s cubic-bezier(0.4,0,0.2,1); }
+.ive-bar-fill.bar-in { width:var(--bar-w) !important; }
+
+/* Resultado calculadora: pulso al aparecer */
+.res-main-num.just-calculated { animation: countPulse 0.4s ease; }
+
+/* Número de equivalencias */
+.equiv-num { transition: color 0.3s ease; }
+.equiv-item:hover .equiv-num { color:var(--ink); }
+.equiv-item { transition: background 0.2s ease; }
+.equiv-item:hover { background: var(--cream3); }
+
+/* Ctx-grid fade stagger */
+.ctx-cell { transition: opacity 0.6s ease, transform 0.6s ease; }
+
+</style>
+</head>
+<body>
+
+<!-- ═══ HERO ═══ -->
+<div class="hero">
+  <div class="kicker">Economía del cuidado · Análisis fiscal · Colombia 2025</div>
+  <h1>El impuesto invisible<br>del <em>cuidado</em></h1>
+  <p class="hero-lead">En Colombia, son millones de personas quienes sostienen una economía paralela que no se dimensiona lo suficiente. La actividad diaria de criar, cuidar y mantener hogares es un trabajo que tiene precio de mercado, pero que el Estado hoy recibe como un subsidio por parte de la población, mayoritariamente femenina, del país. Este instrumento cuantifica este reto, lo sitúa en su escala real, y proyecta lo que ocurrirá cuando ese sistema empiece a contraerse.</p>
+  <div class="hero-meta">
+    <div class="meta-item"><span class="meta-label">Autor</span><span class="meta-value">Brandon D. Hernández Jaramillo</span></div>
+    <div class="meta-item"><span class="meta-label">Formación</span><span class="meta-value">Internacionalista · Mg. Cooperación Internacional y Gestión de Proyectos</span></div>
+    <div class="meta-item"><span class="meta-label">Fuentes principales</span><span class="meta-value">DANE · ICBF · Proyecciones de Población 2018–2050</span></div>
+    <div class="meta-item"><span class="meta-label">Serie</span><span class="meta-value">Continúa el IVE — Índice de Vulnerabilidad del Envejecimiento</span></div>
+  </div>
+</div>
+
+<!-- ═══ STATS ═══ -->
+<div class="stats">
+  <div class="stat">
+    <div class="stat-n">$174,8B</div>
+    <div class="stat-l">Pesos anuales</div>
+    <div class="stat-d">Valor del trabajo de cuidado no remunerado realizado por mujeres en Colombia. Fuente: DANE, Cuenta Satélite 2021.</div>
+  </div>
+  <div class="stat">
+    <div class="stat-n">20,6%</div>
+    <div class="stat-l">Del PIB</div>
+    <div class="stat-d">Fracción del producto interno bruto que representa el total del trabajo de cuidado no remunerado en el país.</div>
+  </div>
+  <div class="stat">
+    <div class="stat-n">31,7 h</div>
+    <div class="stat-l">Por semana</div>
+    <div class="stat-d">Horas semanales promedio que dedica una mujer colombiana a trabajo de cuidado. Los hombres dedican 14,3.</div>
+  </div>
+</div>
+
+<!-- ═══ CONTEXTO ═══ -->
+<div class="sec">
+  <div class="sec-inner sec-divider">
+    <div class="sec-kicker">El problema</div>
+    <h2>Un bien público sin precio ni reconocimiento</h2>
+    <p class="lead">El sistema económico formal funciona porque alguien, fuera de él, está reproduciendo la fuerza laboral. Cada trabajador que llega a su empleo llegó porque alguien lo alimentó, lo cuidó de niño, lo formó en el hogar. Cada adulto mayor que no colapsa el sistema de salud está siendo cuidado por alguien en casa. Ese "alguien" es, estadísticamente, una mujer. Sobre esto, autores de la economía feminista como Folbre, Elson y Carrasco argumentan que el mercado y el Estado tienen una deuda estructural con ese trabajo, porque se benefician de él directamente. Sin ese trabajo invisible, el sistema colapsa. Cuando el Estado recorta servicios de cuidado, el trabajo no desaparece: se transfiere silenciosamente al hogar, sin remuneración y sin registro. Y la consecuencia más silenciosa de todas es que el sistema de seguridad social —en especial el pensional— está diseñado sobre trayectorias laborales continuas. Quien interrumpe su carrera para cuidar no queda excluido del sistema por improductividad, sino por decisión de diseño. <strong>No es un fenómeno cultural. Es un fallo institucional con consecuencias fiscales cuantificables, y este instrumento las cuantifica.</strong></p>
+    <div class="ctx-grid">
+      <div class="ctx-cell">
+        <div class="ctx-num"><em>2,2×</em></div>
+        <div class="ctx-label">Más horas de cuidado dedican las mujeres frente a los hombres cada semana</div>
+      </div>
+      <div class="ctx-cell">
+        <div class="ctx-num"><em>89,7%</em></div>
+        <div class="ctx-label">De las mujeres colombianas participan en alguna forma de trabajo de cuidado no remunerado</div>
+      </div>
+      <div class="ctx-cell">
+        <div class="ctx-num">73 h</div>
+        <div class="ctx-label">Trabaja en total una mujer asalariada sumando empleo formal y trabajo de cuidado semanal</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ ACTO I: CALCULADORA ═══ -->
+<div class="sec" id="calculadora">
+  <div class="sec-inner sec-divider">
+    <div class="act-kicker">
+      <span class="act-tag">Acto I</span>
+      <span class="act-label">Lo individual</span>
+    </div>
+    <h2>¿Cuánto vale, en pesos, tu trabajo de cuidado?</h2>
+    <p class="lead">Antes de hablar de billones y presupuestos nacionales, hay una pregunta más simple y más incómoda: ¿cuánto valdría tu trabajo si alguien tuviera que pagarlo? Esa cifra existe. El DANE la calcula desde 2017. Lo que este instrumento hace es traducirla a tu realidad concreta: cuánto valen tus horas, cuántas semanas de pensión no te está reconociendo el sistema, y cuánto se ha acumulado a lo largo de los años que llevas haciéndolo.</p>
+
+    <div class="calc-grid">
+      <!-- FORM -->
+      <div class="calc-form">
+
+        <div class="question-block">
+          <span class="q-label">Actividad principal</span>
+          <div class="q-human">¿Cuántas horas a la semana dedicas a cuidar personas?</div>
+          <div class="q-sub">Menores de 5 años, adultos mayores, personas con discapacidad o enfermedad crónica</div>
+          <div class="range-wrap">
+            <input type="range" id="r-cuidado" min="0" max="60" value="10" oninput="syncRange('cuidado')">
+          </div>
+          <div class="range-display">
+            <span class="range-val" id="rv-cuidado">10</span>
+            <span class="range-unit">horas / semana</span>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <span class="q-label">Alimentación</span>
+          <div class="q-human">¿Cuántas horas a la semana dedicas a cocinar para el hogar?</div>
+          <div class="q-sub">Preparación de alimentos, planeación de menús, compras de mercado</div>
+          <input type="range" id="r-alimentos" min="0" max="40" value="7" oninput="syncRange('alimentos')">
+          <div class="range-display">
+            <span class="range-val" id="rv-alimentos">7</span>
+            <span class="range-unit">horas / semana</span>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <span class="q-label">Mantenimiento del hogar</span>
+          <div class="q-human">¿Cuántas horas a la semana dedicas a limpieza y organización?</div>
+          <div class="q-sub">Limpieza, lavandería, mantenimiento general</div>
+          <input type="range" id="r-limpieza" min="0" max="30" value="5" oninput="syncRange('limpieza')">
+          <div class="range-display">
+            <span class="range-val" id="rv-limpieza">5</span>
+            <span class="range-unit">horas / semana</span>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <span class="q-label">Gestión del hogar</span>
+          <div class="q-human">¿Cuántas horas a la semana dedicas a administrar el hogar?</div>
+          <div class="q-sub">Trámites, compras generales, coordinación logística familiar</div>
+          <input type="range" id="r-compras" min="0" max="20" value="3" oninput="syncRange('compras')">
+          <div class="range-display">
+            <span class="range-val" id="rv-compras">3</span>
+            <span class="range-unit">horas / semana</span>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <span class="q-label">Trayectoria</span>
+          <div class="q-human">¿Cuántos años llevas realizando estas labores?</div>
+          <input type="range" id="r-years" min="1" max="40" value="10" oninput="syncRange('years')">
+          <div class="range-display">
+            <span class="range-val" id="rv-years">10</span>
+            <span class="range-unit">años</span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div>
+            <span class="q-label" style="display:block;margin-bottom:6px">Tu edad</span>
+            <input type="number" id="inp-edad" class="form-control" placeholder="Ej. 38" min="15" max="80">
+          </div>
+          <div>
+            <span class="q-label" style="display:block;margin-bottom:6px">Tu departamento</span>
+            <select id="inp-dept" class="form-control">
+              <option value="">— Selecciona —</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="calc-btn" onclick="calcular()">Calcular valor económico →</button>
+      </div>
+
+      <!-- RESULT PANEL -->
+      <div class="result-panel">
+        <div class="result-box" id="result-box">
+          <p class="result-prompt" id="result-prompt">Completa el formulario para conocer el valor económico de tu trabajo de cuidado y tu equivalente pensional no reconocido.</p>
+          <div class="result-content" id="result-content">
+            <div class="res-main-num" id="res-mensual"></div>
+            <div class="res-main-label">Valor mensual de tu trabajo de cuidado · Pesos 2025</div>
+            <div class="res-rows">
+              <div class="res-row">
+                <span class="res-row-label">Valor anual</span>
+                <span class="res-row-val" id="res-anual"></span>
+              </div>
+              <div class="res-row">
+                <span class="res-row-label">Equivale a</span>
+                <span class="res-row-val" id="res-smlmv"></span>
+              </div>
+              <div class="res-row">
+                <span class="res-row-label">Semanas no cotizadas / año</span>
+                <span class="res-row-val accent" id="res-semanas"></span>
+              </div>
+              <div class="res-row">
+                <span class="res-row-label">Acumulado histórico estimado</span>
+                <span class="res-row-val accent" id="res-deuda"></span>
+              </div>
+              <div class="res-row" id="res-dept-row" style="display:none">
+                <span class="res-row-label">Tu departamento (IVE)</span>
+                <span class="res-row-val" id="res-dept-ive"></span>
+              </div>
+            </div>
+            <p class="res-note" id="res-note"></p>
+          </div>
+        </div>
+        <div class="share-invite" id="share-actions" style="display:none">
+          <div class="share-invite-title">Descarga tu reporte y compártelo</div>
+          <p class="share-invite-sub">Este es tu número. Ponle cara y compártelo: cada historia personal hace visible lo que los datos agregados ocultan.</p>
+          <div class="share-actions">
+            <button class="share-btn primary" onclick="downloadCard()">Descargar mi reporte</button>
+            <button class="share-btn" onclick="copyText()">Copiar texto para LinkedIn</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HIDDEN SHARE CARD 9:16 -->
+<div class="share-card-wrap">
+  <div id="share-card">
+
+    <!-- Franja editorial roja -->
+    <div class="sc-stripe"></div>
+
+    <!-- Marca de agua tipográfica -->
+    <div class="sc-watermark">$</div>
+
+    <!-- Zona principal: número -->
+    <div class="sc-main-zone">
+      <div class="sc-eyebrow">Mi trabajo de cuidado · Colombia 2025</div>
+
+      <div>
+        <div class="sc-main-num" id="sc-num">—</div>
+        <div class="sc-main-label">al mes · pesos 2025</div>
+      </div>
+
+      <!-- Dato secundario: acumulado histórico -->
+      <div class="sc-secondary">
+        <div class="sc-secondary-label">Acumulado histórico no reconocido</div>
+        <div class="sc-secondary-num" id="sc-deuda">—</div>
+        <div class="sc-secondary-sub" id="sc-secondary-sub"></div>
+      </div>
+    </div>
+
+    <!-- Franja oscura con contexto -->
+    <div class="sc-context-zone">
+      <div class="sc-context-label">Mi contribución en perspectiva</div>
+      <p class="sc-context-text" id="sc-bridge-text">Este valor forma parte de los <strong>$174,8 billones</strong> que el trabajo de cuidado no remunerado de las mujeres colombianas aporta cada año a la economía, sin cotizaciones, sin derechos pensionales y sin línea en ningún presupuesto público.</p>
+    </div>
+
+    <!-- Footer firma -->
+    <div class="sc-foot">
+      <div class="sc-source">DANE · Cuenta Satélite Economía del Cuidado 2021 · IPC ×1,44<br>Referencia: Colpensiones 1.300 semanas</div>
+      <div class="sc-logo">Brandon D. Hernández Jaramillo<br>Datos y Política Pública · Colombia</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══ ACTO II: AGREGACIÓN ═══ -->
+<div class="sec" id="agregacion">
+  <div class="sec-inner sec-divider">
+    <div class="act-kicker">
+      <span class="act-tag">Acto II</span>
+      <span class="act-label">Lo colectivo</span>
+    </div>
+    <h2>La escala de una economía invisible</h2>
+    <p class="lead">El valor que calculaste en el acto anterior es la norma para millones de personas en Colombia. Cuando ese trabajo se agrega a escala nacional, emerge la magnitud real de lo que los hogares transfieren cada año al sistema económico sin reconocimiento ni compensación. Para dimensionarlo, nos puede ayudar compararlo con cosas concretas.</p>
+
+    <div class="agg-layout">
+      <div>
+        <div class="big-block">
+          <div class="num">$<em>174,8</em> bill.</div>
+          <div class="lbl">Valor anual del trabajo de cuidado no remunerado realizado por mujeres · Colombia 2021 · DANE, Cuenta Satélite de Economía del Cuidado</div>
+        </div>
+        <div class="big-block">
+          <div class="num">$<em>230,3</em> bill.</div>
+          <div class="lbl">Total incluyendo hombres · equivale al 20,6% del PIB colombiano 2021 · Supera en 49% el presupuesto combinado de salud y educación del PGN 2024</div>
+        </div>
+
+        <div class="bridge-box" id="bridge-box" style="display:none">
+          <div class="bridge-label">Tu contribución en perspectiva</div>
+          <p class="bridge-text" id="bridge-text"></p>
+        </div>
+      </div>
+
+      <div>
+        <div class="cbar-title" style="margin-bottom:24px">Comparación con el presupuesto nacional 2024 (billones de pesos)</div>
+        <div style="margin-bottom:32px">
+          <div class="cbar-item">
+            <div class="cbar-head"><span class="cbar-name">Trabajo de cuidado — mujeres (2021)</span><span class="cbar-val">$174,8 bill.</span></div>
+            <div class="cbar-track"><div class="cbar-fill" style="width:100%;background:var(--red)"></div></div>
+          </div>
+          <div class="cbar-item">
+            <div class="cbar-head"><span class="cbar-name">Trabajo de cuidado — hombres (2021)</span><span class="cbar-val">$55,5 bill.</span></div>
+            <div class="cbar-track"><div class="cbar-fill" style="width:31.7%;background:var(--ink3)"></div></div>
+          </div>
+          <div class="cbar-item">
+            <div class="cbar-head"><span class="cbar-name">PGN 2024 · Educación</span><span class="cbar-val">$58,7 bill.</span></div>
+            <div class="cbar-track"><div class="cbar-fill" style="width:33.6%;background:var(--orange)"></div></div>
+          </div>
+          <div class="cbar-item">
+            <div class="cbar-head"><span class="cbar-name">PGN 2024 · Salud</span><span class="cbar-val">$58,5 bill.</span></div>
+            <div class="cbar-track"><div class="cbar-fill" style="width:33.5%;background:var(--gold)"></div></div>
+          </div>
+          <p style="font-size:11px;color:var(--ink4);margin-top:10px;line-height:1.5;font-family:var(--fm)">Fuente: Ministerio de Hacienda · Presupuesto General de la Nación 2024</p>
+        </div>
+
+        <div class="cbar-title" style="margin-bottom:24px">¿Qué se podría financiar con $174,8 billones?</div>
+
+        <div class="equiv-grid">
+          <div class="equiv-item">
+            <div class="equiv-num">12</div>
+            <div class="equiv-label">Primeras líneas del Metro de Bogotá construidas desde cero</div>
+            <div class="equiv-note">La primera línea costó ~$15 bill. y tiene 23,9 km · Empresa Metro de Bogotá, 2024</div>
+          </div>
+          <div class="equiv-item">
+            <div class="equiv-num">8.740</div>
+            <div class="equiv-label">Megacolegios públicos construidos y dotados</div>
+            <div class="equiv-note">Costo promedio ~$20.000 millones por megacolegio · IDU / Secretaría de Educación</div>
+          </div>
+          <div class="equiv-item">
+            <div class="equiv-num">~1 millón</div>
+            <div class="equiv-label">Viviendas de interés social (VIS) entregadas</div>
+            <div class="equiv-note">Precio tope VIS 2024: ~$175 millones por unidad · Ministerio de Vivienda</div>
+          </div>
+          <div class="equiv-item">
+            <div class="equiv-num">39 años</div>
+            <div class="equiv-label">Del programa Colombia Mayor financiados completos</div>
+            <div class="equiv-note">Gasto anual estimado ~$4,5 bill. para ~3 millones de beneficiarios · Prosperidad Social, 2024</div>
+          </div>
+        </div>
+
+        <p style="font-size:12px;color:var(--ink4);line-height:1.7;margin-top:24px;font-style:italic">
+          Nota: Las equivalencias son ilustrativas. No implican que el Estado deba o pueda asumir el trabajo de cuidado como inversión directa, sino señalar la escala de un bien público que hoy se produce fuera del mercado y sin ningún mecanismo de reconocimiento.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ ACTO III: PROYECCIÓN ═══ -->
+<div class="sec" id="proyeccion">
+  <div class="sec-inner sec-divider">
+    <div class="act-kicker">
+      <span class="act-tag">Acto III</span>
+      <span class="act-label">Lo urgente</span>
+    </div>
+    <h2>El sistema de cuidado informal tiene fecha de <em>vencimiento</em></h2>
+    <p class="lead">El trabajo de cuidado no remunerado no desaparece cuando quienes lo realizan salen del mercado informal. Se traslada, se acumula o exige reemplazo formal. Tres tendencias estructurales convergen hoy en Colombia sobre ese punto de quiebre.</p>
+
+    <div class="forces-grid">
+      <div class="force-cell">
+        <div class="force-arrow up">↑</div>
+        <div class="force-title">Más demanda</div>
+        <div class="force-desc">Los adultos mayores de 65 años pasarán de 5,5 millones en 2025 a 10,3 millones en 2050. Cada uno requiere, en promedio, más horas de cuidado que un menor de 5 años.</div>
+      </div>
+      <div class="force-cell">
+        <div class="force-arrow dn">↓</div>
+        <div class="force-title">Menos oferta</div>
+        <div class="force-desc">La participación laboral femenina aumenta de forma sostenida. Las mujeres que antes asumían el cuidado a tiempo completo están, legítimamente, en el mercado de trabajo.</div>
+      </div>
+      <div class="force-cell">
+        <div class="force-arrow dn">↓</div>
+        <div class="force-title">Menos relevo</div>
+        <div class="force-desc">La tasa de natalidad cae en todos los departamentos. Hay menos niños hoy, lo que significa menos cuidadores potenciales en dos décadas.</div>
+      </div>
+    </div>
+
+    <p class="lead" style="margin-bottom:32px">Cuando este sistema se contraiga, el Estado tendrá que proveer formalmente lo que hoy recibe sin costo. La factura, calculada al costo per cápita de los servicios ICBF y Centros Vida vigentes en 2026, no está en ningún presupuesto de mediano plazo.</p>
+
+    <div class="proj-wrap">
+      <div class="chart-label">Proyección de población dependiente · Colombia · Millones de personas</div>
+      <svg id="proj-chart" style="width:100%;height:260px"></svg>
+      <p style="font-family:var(--fm);font-size:9.5px;color:var(--ink4);margin-top:8px;line-height:1.5">Fuente: DANE, Proyecciones de Población Departamentales post-censo 2018 (PPED-AreaSexoEdadDep-2018-2050). Cálculos propios. Población dependiente: menores de 5 años y adultos mayores de 65.</p>
+    </div>
+
+    <div class="proj-totals">
+      <div class="pt-cell">
+        <div class="pt-year">2025 · Hoy</div>
+        <div class="pt-num">$162,1 bill.</div>
+        <div class="pt-desc">Costo anual de reemplazar formalmente el cuidado informal si el Estado lo proveyera hoy con tarifas ICBF 2026</div>
+      </div>
+      <div class="pt-cell">
+        <div class="pt-year">2035 · En 10 años</div>
+        <div class="pt-num">$193,2 bill.</div>
+        <div class="pt-desc">Proyección del costo ante el crecimiento acelerado de adultos mayores y la reducción de niños</div>
+      </div>
+      <div class="pt-cell">
+        <div class="pt-year">2050 · Horizonte</div>
+        <div class="pt-num">$237,0 bill.</div>
+        <div class="pt-desc">Escenario de largo plazo equivalente al presupuesto general de la nación en 2024</div>
+      </div>
+    </div>
+
+    <!-- DEPT EXPLORER -->
+    <div class="sec-kicker dept-section-title">Exploración por departamento</div>
+    <h2 style="margin-bottom:12px">Tu territorio en el cruce demográfico</h2>
+    <p class="dept-lead">Los promedios nacionales ocultan diferencias territoriales profundas. Este explorador cruza dos instrumentos: el <a href="https://bhernandez-ext.github.io/EnvejecimientoColombia/" target="_blank" style="color:var(--red);text-decoration:underline;text-underline-offset:3px">Índice de Vulnerabilidad del Envejecimiento (IVE)</a> (que mide presión demográfica y capacidad de respuesta institucional por departamento) con la proyección de costos de cuidado de este instrumento. Los departamentos más vulnerables al envejecimiento según el IVE son, en su mayoría, los mismos que concentrarán la mayor carga de cuidado en las próximas décadas.</p>
+
+    <div class="dept-explorer">
+      <div class="dept-head">
+        <label>Selecciona un departamento</label>
+        <select id="dept-select" onchange="updateDept()">
+          <option value="">— Todos los departamentos —</option>
+        </select>
+      </div>
+      <div class="dept-body">
+        <!-- IVE panel -->
+        <div class="dept-ive-panel" id="ive-panel">
+          <p class="ive-placeholder">Selecciona un departamento para ver su perfil de vulnerabilidad al envejecimiento y la proyección de carga de cuidado.</p>
+        </div>
+        <!-- Projection panel -->
+        <div class="dept-proj-panel" id="proj-panel">
+          <p class="ive-placeholder" id="proj-placeholder">La proyección de población dependiente y costos de reemplazo aparecerá aquí.</p>
+          <div id="proj-content" style="display:none"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══ METODOLOGÍA ═══ -->
+<div class="sec">
+  <div class="sec-inner" style="padding-bottom:0">
+    <div class="sec-kicker">Nota metodológica</div>
+    <div class="meto-toggle" onclick="toggleMeto()">
+      <h2>Fuentes, supuestos y decisiones metodológicas</h2>
+      <span class="meto-icon" id="meto-icon">Ver nota ▼</span>
+    </div>
+    <div class="meto-body" id="meto-body">
+      <div class="meto-grid">
+        <div class="meto-block">
+          <h4>Valoración del trabajo de cuidado</h4>
+          <p>Se utiliza el <strong>método especialista</strong> (costo de reemplazo por tipo de ocupación) de la Cuenta Satélite de Economía del Cuidado del DANE, 2021. Las tarifas por hora se actualizan a pesos 2025 con el IPC acumulado 2021–2025 (factor ×1,44). La fórmula base es: valor mensual = Σ (horas semanales por actividad × 4,3 semanas × tarifa actualizada).</p>
+          <table class="tariff-table">
+            <tr><th>Actividad</th><th>Tarifa 2025</th></tr>
+            <tr><td>Cuidado y apoyo de personas</td><td>$8.875/h</td></tr>
+            <tr><td>Suministro de alimentos</td><td>$6.893/h</td></tr>
+            <tr><td>Limpieza y mantenimiento</td><td>$8.909/h</td></tr>
+            <tr><td>Compras y gestión del hogar</td><td>$12.334/h</td></tr>
+          </table>
+        </div>
+        <div class="meto-block">
+          <h4>Equivalente pensional</h4>
+          <p>Las semanas de cotización no reconocidas se calculan sobre el SMMLV 2026 ($1.750.905): semanas/año = (valor mensual / SMMLV) × 4,3. El umbral de referencia es <strong>1.300 semanas</strong> exigido por Colpensiones para pensión mínima en el régimen de prima media.</p>
+          <h4 style="margin-top:20px">Proyección fiscal (Acto III)</h4>
+          <p>Costos de reemplazo estatal según tarifas ICBF 2026: CDI $1.200.000/niño/mes para menores de 5 años; Centro Vida $1.650.000/mes para mayores de 65 años. Se proyecta la población dependiente usando datos DANE post-censo 2018, serie 2018–2050. El costo total es un escenario de reemplazo máximo, no una predicción de gasto.</p>
+        </div>
+        <div class="meto-block">
+          <h4>IVE — Índice de Vulnerabilidad del Envejecimiento</h4>
+          <p>El <a href="https://bhernandez-ext.github.io/EnvejecimientoColombia/" target="_blank" style="color:var(--red);text-decoration:underline;text-underline-offset:3px">IVE</a> combina dos subdimensiones: presión demográfica (porcentaje de población mayor de 60, velocidad de envejecimiento e índice de envejecimiento) y déficit de capacidad (IPM, cobertura contributiva, camas hospitalarias, talento humano en salud, salario promedio). Puntaje de 0 a 100. Mayor puntaje indica mayor vulnerabilidad. Publicado por el mismo autor como instrumento previo de esta serie.</p>
+        </div>
+        <div class="meto-block">
+          <h4>Marco conceptual</h4>
+          <p><strong>Argumento de externalidad</strong> (Folbre, 1994): el trabajo de cuidado produce bienes públicos que el mercado consume sin compensar. <strong>Argumento de sustitución</strong> (Elson, 1998): cuando el Estado reduce servicios, el trabajo no desaparece, se transfiere al hogar sin remuneración. <strong>Argumento de ciudadanía económica</strong> (Carrasco, 2001): los sistemas de protección social excluyen estructuralmente a quienes interrumpen su trayectoria laboral para cuidar.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <p>Brandon D. Hernández Jaramillo · Internacionalista · Mg. Cooperación Internacional y Gestión de Proyectos<br>
+  <strong>Fuentes:</strong> DANE, Cuenta Satélite de Economía del Cuidado (CSEC) 2021; DANE, Matriz de Trabajo Ampliada 2021–2023p; DANE, Proyecciones de Población Departamentales post-censo 2018 (serie 2018–2050); ICBF, canastas de servicios 2026; Ministerio de Hacienda, Presupuesto General de la Nación 2024; Decretos 1469 y 1470 de 2025 (SMMLV 2026); Empresa Metro de Bogotá (2024); Prosperidad Social (2024).<br>
+  <strong>Referencias académicas:</strong> Folbre, N. (1994). <em>Children as public goods</em>. American Economic Review, 84(2), 86–90. · Elson, D. (1998). <em>The economic, the political and the domestic: Businesses, states and households in the organisation of production</em>. New Political Economy, 3(2), 189–208. · Carrasco, C. (2001). <em>La sostenibilidad de la vida humana: ¿un asunto de mujeres?</em> Mientras Tanto, 82, 43–70.</p>
+  <p class="cierre">El trabajo de cuidado tiene un precio.<br>La pregunta es quién lo paga.</p>
+</footer>
+
+<script>
+// ══════════════════════════════════════════════════
+// DATA
+// ══════════════════════════════════════════════════
+const SMLMV = 1750905;
+const TARIFFS = { cuidado:8875, alimentos:6893, limpieza:8909, compras:12334 };
+const CDI_COST = 1200000, CENTRO_COST = 1650000;
+
+const POP_DATA = {"Antioquia":{"2025":{"muj_20_59":1982942,"ninos_0_4":424776,"adultos_65plus":790934},"2035":{"muj_20_59":2055580,"ninos_0_4":349028,"adultos_65plus":1099077},"2050":{"muj_20_59":1917350,"ninos_0_4":252331,"adultos_65plus":1466330}},"Atlántico":{"2025":{"muj_20_59":807369,"ninos_0_4":202607,"adultos_65plus":269236},"2035":{"muj_20_59":871024,"ninos_0_4":168487,"adultos_65plus":382367},"2050":{"muj_20_59":892106,"ninos_0_4":131231,"adultos_65plus":547024}},"Bogotá, D.C.":{"2025":{"muj_20_59":2426668,"ninos_0_4":434113,"adultos_65plus":837754},"2035":{"muj_20_59":2355490,"ninos_0_4":333037,"adultos_65plus":1171346},"2050":{"muj_20_59":1953735,"ninos_0_4":214295,"adultos_65plus":1625811}},"Bolívar":{"2025":{"muj_20_59":586126,"ninos_0_4":187803,"adultos_65plus":204416},"2035":{"muj_20_59":621162,"ninos_0_4":151237,"adultos_65plus":283911},"2050":{"muj_20_59":630124,"ninos_0_4":113052,"adultos_65plus":389564}},"Boyacá":{"2025":{"muj_20_59":344955,"ninos_0_4":84385,"adultos_65plus":168984},"2035":{"muj_20_59":360145,"ninos_0_4":69194,"adultos_65plus":218041},"2050":{"muj_20_59":354004,"ninos_0_4":49422,"adultos_65plus":293181}},"Caldas":{"2025":{"muj_20_59":292945,"ninos_0_4":57124,"adultos_65plus":153682},"2035":{"muj_20_59":293699,"ninos_0_4":45687,"adultos_65plus":194257},"2050":{"muj_20_59":262069,"ninos_0_4":30968,"adultos_65plus":224064}},"Caquetá":{"2025":{"muj_20_59":114777,"ninos_0_4":39778,"adultos_65plus":31157},"2035":{"muj_20_59":131188,"ninos_0_4":32240,"adultos_65plus":42217},"2050":{"muj_20_59":142375,"ninos_0_4":22642,"adultos_65plus":58740}},"Cauca":{"2025":{"muj_20_59":429032,"ninos_0_4":123106,"adultos_65plus":159851},"2035":{"muj_20_59":473501,"ninos_0_4":105058,"adultos_65plus":213875},"2050":{"muj_20_59":486845,"ninos_0_4":80155,"adultos_65plus":295972}},"Cesar":{"2025":{"muj_20_59":389766,"ninos_0_4":134771,"adultos_65plus":97658},"2035":{"muj_20_59":479826,"ninos_0_4":121912,"adultos_65plus":141924},"2050":{"muj_20_59":570062,"ninos_0_4":99432,"adultos_65plus":221530}},"Córdoba":{"2025":{"muj_20_59":515659,"ninos_0_4":170916,"adultos_65plus":187852},"2035":{"muj_20_59":585105,"ninos_0_4":146472,"adultos_65plus":259249},"2050":{"muj_20_59":644542,"ninos_0_4":114117,"adultos_65plus":358920}},"Cundinamarca":{"2025":{"muj_20_59":1001853,"ninos_0_4":226806,"adultos_65plus":364183},"2035":{"muj_20_59":1199414,"ninos_0_4":214869,"adultos_65plus":547132},"2050":{"muj_20_59":1352260,"ninos_0_4":186339,"adultos_65plus":891567}},"Chocó":{"2025":{"muj_20_59":145556,"ninos_0_4":65022,"adultos_65plus":36664},"2035":{"muj_20_59":173080,"ninos_0_4":57455,"adultos_65plus":47519},"2050":{"muj_20_59":195086,"ninos_0_4":45096,"adultos_65plus":67307}},"Huila":{"2025":{"muj_20_59":367040,"ninos_0_4":92826,"adultos_65plus":128753},"2035":{"muj_20_59":407312,"ninos_0_4":76808,"adultos_65plus":174397},"2050":{"muj_20_59":425574,"ninos_0_4":55478,"adultos_65plus":243154}},"La Guajira":{"2025":{"muj_20_59":280025,"ninos_0_4":120467,"adultos_65plus":64861},"2035":{"muj_20_59":334073,"ninos_0_4":107196,"adultos_65plus":88428},"2050":{"muj_20_59":381636,"ninos_0_4":85451,"adultos_65plus":132870}},"Magdalena":{"2025":{"muj_20_59":390626,"ninos_0_4":125696,"adultos_65plus":124753},"2035":{"muj_20_59":446261,"ninos_0_4":107530,"adultos_65plus":168854},"2050":{"muj_20_59":498290,"ninos_0_4":81952,"adultos_65plus":248553}},"Meta":{"2025":{"muj_20_59":334631,"ninos_0_4":89823,"adultos_65plus":92516},"2035":{"muj_20_59":396337,"ninos_0_4":80117,"adultos_65plus":131560},"2050":{"muj_20_59":460059,"ninos_0_4":65196,"adultos_65plus":208785}},"Nariño":{"2025":{"muj_20_59":468780,"ninos_0_4":130178,"adultos_65plus":173625},"2035":{"muj_20_59":510064,"ninos_0_4":108115,"adultos_65plus":228765},"2050":{"muj_20_59":519741,"ninos_0_4":78912,"adultos_65plus":309482}},"Norte de Santander":{"2025":{"muj_20_59":396625,"ninos_0_4":98451,"adultos_65plus":148258},"2035":{"muj_20_59":420014,"ninos_0_4":80086,"adultos_65plus":199316},"2050":{"muj_20_59":414095,"ninos_0_4":56279,"adultos_65plus":308028}},"Quindío":{"2025":{"muj_20_59":175900,"ninos_0_4":32027,"adultos_65plus":87680},"2035":{"muj_20_59":174003,"ninos_0_4":24937,"adultos_65plus":110848},"2050":{"muj_20_59":152078,"ninos_0_4":16573,"adultos_65plus":133530}},"Risaralda":{"2025":{"muj_20_59":266024,"ninos_0_4":51684,"adultos_65plus":125523},"2035":{"muj_20_59":265837,"ninos_0_4":41046,"adultos_65plus":164086},"2050":{"muj_20_59":239396,"ninos_0_4":27956,"adultos_65plus":204085}},"Santander":{"2025":{"muj_20_59":574490,"ninos_0_4":112024,"adultos_65plus":252521},"2035":{"muj_20_59":579530,"ninos_0_4":88765,"adultos_65plus":336143},"2050":{"muj_20_59":537826,"ninos_0_4":60967,"adultos_65plus":516486}},"Sucre":{"2025":{"muj_20_59":272736,"ninos_0_4":86494,"adultos_65plus":101461},"2035":{"muj_20_59":308474,"ninos_0_4":73289,"adultos_65plus":137052},"2050":{"muj_20_59":339451,"ninos_0_4":55265,"adultos_65plus":194068}},"Tolima":{"2025":{"muj_20_59":341942,"ninos_0_4":77085,"adultos_65plus":164752},"2035":{"muj_20_59":345512,"ninos_0_4":60764,"adultos_65plus":214196},"2050":{"muj_20_59":317098,"ninos_0_4":42087,"adultos_65plus":279867}},"Valle del Cauca":{"2025":{"muj_20_59":1208428,"ninos_0_4":222218,"adultos_65plus":487396},"2035":{"muj_20_59":1183699,"ninos_0_4":170600,"adultos_65plus":669393},"2050":{"muj_20_59":1015186,"ninos_0_4":110481,"adultos_65plus":967751}},"Arauca":{"2025":{"muj_20_59":75046,"ninos_0_4":27244,"adultos_65plus":21164},"2035":{"muj_20_59":88716,"ninos_0_4":22819,"adultos_65plus":28905},"2050":{"muj_20_59":101069,"ninos_0_4":16758,"adultos_65plus":43283}},"Casanare":{"2025":{"muj_20_59":101474,"ninos_0_4":30756,"adultos_65plus":26989},"2035":{"muj_20_59":121774,"ninos_0_4":27203,"adultos_65plus":38703},"2050":{"muj_20_59":143434,"ninos_0_4":21785,"adultos_65plus":63116}},"Putumayo":{"2025":{"muj_20_59":95497,"ninos_0_4":32534,"adultos_65plus":28025},"2035":{"muj_20_59":109547,"ninos_0_4":26671,"adultos_65plus":37651},"2050":{"muj_20_59":118804,"ninos_0_4":18904,"adultos_65plus":54145}},"Archipiélago de San Andrés, Providencia y Santa Catalina":{"2025":{"muj_20_59":19847,"ninos_0_4":4880,"adultos_65plus":7523},"2035":{"muj_20_59":19703,"ninos_0_4":3707,"adultos_65plus":9807},"2050":{"muj_20_59":17232,"ninos_0_4":2457,"adultos_65plus":13124}},"Amazonas":{"2025":{"muj_20_59":18384,"ninos_0_4":8198,"adultos_65plus":5036},"2035":{"muj_20_59":21610,"ninos_0_4":6906,"adultos_65plus":6776},"2050":{"muj_20_59":24338,"ninos_0_4":5095,"adultos_65plus":10105}},"Guainía":{"2025":{"muj_20_59":10217,"ninos_0_4":5501,"adultos_65plus":2210},"2035":{"muj_20_59":12498,"ninos_0_4":4884,"adultos_65plus":2937},"2050":{"muj_20_59":14665,"ninos_0_4":3786,"adultos_65plus":4501}},"Guaviare":{"2025":{"muj_20_59":22661,"ninos_0_4":8763,"adultos_65plus":6488},"2035":{"muj_20_59":26629,"ninos_0_4":7287,"adultos_65plus":8833},"2050":{"muj_20_59":29762,"ninos_0_4":5429,"adultos_65plus":13710}},"Vaupés":{"2025":{"muj_20_59":8076,"ninos_0_4":4474,"adultos_65plus":1651},"2035":{"muj_20_59":9460,"ninos_0_4":3950,"adultos_65plus":2158},"2050":{"muj_20_59":10633,"ninos_0_4":3019,"adultos_65plus":3222}},"Vichada":{"2025":{"muj_20_59":18413,"ninos_0_4":9085,"adultos_65plus":3257},"2035":{"muj_20_59":23518,"ninos_0_4":8431,"adultos_65plus":4445},"2050":{"muj_20_59":28892,"ninos_0_4":6792,"adultos_65plus":6895}}};
+
+const IVE_DATA = [
+  {d:"Boyacá",ive:62.7,q:"Transición avanzada",subA:97.8,subB:34.1,p60:21.43,vel:5.52,ipm:6.9,cot:398.7},
+  {d:"Cundinamarca",ive:58.5,q:"Transición avanzada",subA:85.2,subB:37.6,p60:19.98,vel:4.66,ipm:7.4,cot:472.6},
+  {d:"Caldas",ive:52.9,q:"Transición avanzada",subA:82.4,subB:29.8,p60:19.57,vel:4.57,ipm:9.2,cot:473.0},
+  {d:"Quindío",ive:51.5,q:"Transición avanzada",subA:82.0,subB:27.5,p60:19.81,vel:4.28,ipm:7.4,cot:509.7},
+  {d:"Santander",ive:51.3,q:"Transición avanzada",subA:78.6,subB:30.2,p60:18.07,vel:4.82,ipm:6.8,cot:461.6},
+  {d:"Tolima",ive:50.2,q:"Transición avanzada",subA:69.9,subB:36.1,p60:19.27,vel:3.7,ipm:12.6,cot:362.2},
+  {d:"Nariño",ive:51.3,q:"Transición avanzada",subA:57.1,subB:46.1,p60:15.48,vel:3.59,ipm:18.1,cot:164.8},
+  {d:"Valle del Cauca",ive:48.1,q:"Transición avanzada",subA:74.0,subB:28.3,p60:17.94,vel:4.55,ipm:6.2,cot:529.1},
+  {d:"Risaralda",ive:46.5,q:"Transición avanzada",subA:72.2,subB:26.8,p60:17.96,vel:4.23,ipm:9.5,cot:588.1},
+  {d:"Bogotá",ive:45.1,q:"Transición avanzada",subA:77.3,subB:19.6,p60:14.5,vel:5.7,ipm:5.4,cot:755.2},
+  {d:"Norte de Santander",ive:44.1,q:"Transición avanzada",subA:50.7,subB:42.5,p60:13.38,vel:3.95,ipm:15.2,cot:274.8},
+  {d:"Córdoba",ive:43.8,q:"Transición avanzada",subA:42.3,subB:50.4,p60:13.08,vel:3.38,ipm:25.7,cot:182.2},
+  {d:"Arauca",ive:42.0,q:"Transición avanzada",subA:43.8,subB:45.2,p60:10.53,vel:4.36,ipm:17.7,cot:170.6},
+  {d:"Sucre",ive:41.9,q:"Ventana de acción",subA:41.6,subB:47.1,p60:13.23,vel:3.27,ipm:21.8,cot:166.7},
+  {d:"Cauca",ive:41.2,q:"Ventana de acción",subA:41.6,subB:45.8,p60:13.16,vel:3.13,ipm:14.0,cot:189.2},
+  {d:"Antioquia",ive:41.1,q:"Transición avanzada",subA:60.4,subB:27.3,p60:15.37,vel:4.1,ipm:10.9,cot:594.3},
+  {d:"Casanare",ive:40.1,q:"Transición avanzada",subA:49.7,subB:35.4,p60:11.46,vel:4.6,ipm:11.3,cot:414.2},
+  {d:"Vichada",ive:39.9,q:"Aún joven, estructuralmente vulnerable",subA:16.7,subB:69.3,p60:7.17,vel:2.86,ipm:70.2,cot:103.2},
+  {d:"San Andrés",ive:39.8,q:"Transición avanzada",subA:63.2,subB:22.2,p60:14.25,vel:4.78,ipm:6.0,cot:678.0},
+  {d:"Meta",ive:39.0,q:"Transición avanzada",subA:50.3,subB:32.7,p60:12.18,vel:4.4,ipm:10.4,cot:434.6},
+  {d:"Vaupés",ive:38.6,q:"Aún joven, estructuralmente vulnerable",subA:21.0,subB:61.9,p60:7.67,vel:3.28,ipm:37.4,cot:109.4},
+  {d:"Putumayo",ive:36.8,q:"Ventana de acción",subA:31.7,subB:46.7,p60:10.7,vel:3.06,ipm:11.8,cot:130.9},
+  {d:"Bolívar",ive:36.7,q:"Ventana de acción",subA:37.6,subB:40.5,p60:11.97,vel:3.34,ipm:15.6,cot:308.1},
+  {d:"Magdalena",ive:34.7,q:"Ventana de acción",subA:30.8,subB:43.4,p60:11.29,vel:2.93,ipm:19.2,cot:259.3},
+  {d:"Caquetá",ive:34.4,q:"Ventana de acción",subA:29.7,subB:43.8,p60:10.32,vel:3.09,ipm:13.9,cot:175.0},
+  {d:"La Guajira",ive:34.3,q:"Aún joven, estructuralmente vulnerable",subA:16.9,subB:57.2,p60:8.64,vel:2.39,ipm:39.3,cot:150.3},
+  {d:"Chocó",ive:33.6,q:"Aún joven, estructuralmente vulnerable",subA:11.0,subB:62.1,p60:9.11,vel:1.74,ipm:33.9,cot:104.0},
+  {d:"Guaviare",ive:32.9,q:"Ventana de acción",subA:22.5,subB:48.2,p60:9.19,vel:2.76,ipm:21.3,cot:167.0},
+  {d:"Huila",ive:32.8,q:"Ventana de acción",subA:31.5,subB:38.7,p60:12.61,vel:2.52,ipm:10.9,cot:280.0},
+  {d:"Atlántico",ive:32.7,q:"Ventana de acción",subA:39.4,subB:30.6,p60:12.27,vel:3.27,ipm:9.5,cot:424.8},
+  {d:"Guainía",ive:28.4,q:"Aún joven, estructuralmente vulnerable",subA:2.8,subB:60.0,p60:5.65,vel:2.02,ipm:49.0,cot:113.2},
+  {d:"Cesar",ive:27.8,q:"Ventana de acción",subA:24.9,subB:34.9,p60:9.99,vel:2.73,ipm:13.4,cot:305.2},
+  {d:"Amazonas",ive:25.2,q:"Ventana de acción",subA:14.5,subB:40.3,p60:7.56,vel:2.56,ipm:15.6,cot:215.4}
+];
+
+const QB = {
+  'Transición avanzada':'bt',
+  'Ventana de acción':'bv',
+  'Aún joven, estructuralmente vulnerable':'bj',
+  'Zona Crítica':'bc'
+};
+const QC = {
+  'Transición avanzada':'#C96B1A',
+  'Ventana de acción':'#7A5C0A',
+  'Aún joven, estructuralmente vulnerable':'#1E6E5C',
+  'Zona Crítica':'#B83232'
+};
+
+// ══════════════════════════════════════════════════
+// CALCULADORA
+// ══════════════════════════════════════════════════
+let lastResult = null;
+
+function syncRange(id) {
+  const el = document.getElementById('r-' + id);
+  const val = el.value;
+  const max = el.max;
+  el.style.background = `linear-gradient(to right, var(--red) ${val/max*100}%, var(--cream3) ${val/max*100}%)`;
+  document.getElementById('rv-' + id).textContent = val;
+}
+
+function fmt(n) { return '$' + Math.round(n).toLocaleString('es-CO'); }
+function fmtK(n) {
+  if (n >= 1000000) return (n/1000000).toFixed(2) + 'M';
+  if (n >= 1000) return Math.round(n/1000) + '.000';
+  return n.toLocaleString('es-CO');
+}
+
+function calcular() {
+  const hC = +document.getElementById('r-cuidado').value;
+  const hA = +document.getElementById('r-alimentos').value;
+  const hL = +document.getElementById('r-limpieza').value;
+  const hG = +document.getElementById('r-compras').value;
+  const yrs = +document.getElementById('r-years').value;
+  const edad = +document.getElementById('inp-edad').value || null;
+  const deptName = document.getElementById('inp-dept').value;
+
+  const mensual = (hC*TARIFFS.cuidado + hA*TARIFFS.alimentos + hL*TARIFFS.limpieza + hG*TARIFFS.compras) * 4.3;
+  const anual = mensual * 12;
+  const smlmvEq = mensual / SMLMV;
+  const semanas = smlmvEq * 4.3;
+  const deuda = anual * yrs;
+  const semanasTotal = semanas * yrs;
+
+  lastResult = { mensual, anual, smlmvEq, semanas, deuda, yrs, semanasTotal, deptName };
+
+  // Update main result
+  document.getElementById('result-prompt').style.display = 'none';
+  const rc = document.getElementById('result-content');
+  rc.classList.add('show');
+  document.getElementById('res-mensual').textContent = fmt(mensual);
+  document.getElementById('res-mensual').classList.remove('just-calculated');
+  void document.getElementById('res-mensual').offsetWidth; // reflow
+  document.getElementById('res-mensual').classList.add('just-calculated');
+  document.getElementById('res-anual').textContent = fmt(anual);
+  document.getElementById('res-smlmv').textContent = smlmvEq.toFixed(2) + ' SMMLV 2026';
+  document.getElementById('res-semanas').textContent = semanas.toFixed(1) + ' sem./año';
+  document.getElementById('res-deuda').textContent = fmt(deuda);
+
+  // Dept IVE in result if selected
+  const iveRow = document.getElementById('res-dept-row');
+  const iveVal = document.getElementById('res-dept-ive');
+  if (deptName) {
+    const iveKey = deptName === 'Bogotá, D.C.' ? 'Bogotá' : deptName;
+    const iveD = IVE_DATA.find(x => x.d === iveKey || x.d === deptName);
+    if (iveD) {
+      iveRow.style.display = 'flex';
+      iveVal.textContent = iveD.ive.toFixed(1) + ' / 100 · ' + iveD.q;
+      // Auto-load dept explorer
+      document.getElementById('dept-select').value = deptName;
+      updateDept();
+    }
+  }
+
+  // Note
+  const pensionGap = Math.max(0, 1300 - semanasTotal);
+  document.getElementById('res-note').textContent =
+    `Con ${semanas.toFixed(1)} semanas no reconocidas por año, tras ${yrs} año${yrs>1?'s':''} de trabajo de cuidado acumulas ${semanasTotal.toFixed(0)} semanas sin cotizar al sistema pensional. El régimen de prima media (Colpensiones) exige 1.300 semanas para acceder a pensión mínima.${pensionGap > 0 ? ` Diferencia: ${pensionGap.toFixed(0)} semanas.` : ''}`;
+
+  // Bridge in Act II
+  const bridge = document.getElementById('bridge-box');
+  bridge.style.display = 'block';
+  document.getElementById('bridge-text').innerHTML =
+    `Tu aporte anual estimado (<strong>${fmt(anual)}</strong>) forma parte de los $174,8 billones que el trabajo de cuidado no remunerado de todas las mujeres colombianas aporta cada año a la economía. Un aporte que no genera cotizaciones, no acumula derechos pensionales y no aparece en ningún presupuesto público.`;
+
+  // Share card
+  document.getElementById('sc-num').textContent = fmt(mensual);
+  document.getElementById('sc-deuda').textContent = fmt(deuda);
+  const subEl = document.getElementById('sc-secondary-sub');
+  if (subEl) subEl.textContent = `${yrs} año${yrs>1?'s':''} de trabajo de cuidado no reconocido`;
+  // Keep legacy refs harmless if elements removed
+  const anualEl = document.getElementById('sc-anual');
+  const smlmvEl = document.getElementById('sc-smlmv');
+  const semanasEl = document.getElementById('sc-semanas');
+  if (anualEl) anualEl.textContent = fmt(anual);
+  if (smlmvEl) smlmvEl.textContent = smlmvEq.toFixed(2) + ' SMMLV';
+  if (semanasEl) semanasEl.textContent = semanas.toFixed(1) + ' sem./año';
+
+  document.getElementById('share-actions').style.display = 'flex';
+}
+
+// ══════════════════════════════════════════════════
+// SHARE
+// ══════════════════════════════════════════════════
+function downloadCard() {
+  if (!lastResult) return;
+  const card = document.getElementById('share-card');
+  const wrap = document.querySelector('.share-card-wrap');
+  wrap.style.left = '0'; wrap.style.top = '0'; wrap.style.position = 'fixed'; wrap.style.zIndex = '9999';
+  html2canvas(card, {
+    scale: 2, useCORS: true, backgroundColor: '#F6F1E7',
+    width: 608, height: 1080
+  }).then(canvas => {
+    wrap.style.left = '-9999px'; wrap.style.top = '-9999px'; wrap.style.zIndex = '';
+    const a = document.createElement('a');
+    a.download = 'mi-reporte-trabajo-cuidado.png';
+    a.href = canvas.toDataURL('image/png');
+    a.click();
+  });
+}
+
+function copyText() {
+  if (!lastResult) return;
+  const { mensual, anual, smlmvEq, semanas, yrs } = lastResult;
+  const text =
+`Mi trabajo de cuidado no remunerado vale ${fmt(mensual)} al mes.
+
+Eso equivale a ${smlmvEq.toFixed(2)} salarios mínimos y genera ${semanas.toFixed(1)} semanas de cotización pensional que el sistema nunca me reconoce.
+
+En ${yrs} año${yrs>1?'s':''}, el acumulado es ${fmt(mensual*12*yrs)}.
+
+En Colombia, el trabajo de cuidado no remunerado equivale al 20,6% del PIB. No aparece en ningún presupuesto del Estado.
+
+📊 Calcula el tuyo: [enlace al instrumento]
+#EconomiadelCuidado #PoliticaPublica #Colombia`;
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.querySelector('.share-btn:not(.primary)');
+    const orig = btn.textContent;
+    btn.textContent = 'Copiado';
+    setTimeout(() => btn.textContent = orig, 2000);
+  });
+}
+
+// ══════════════════════════════════════════════════
+// DEPT EXPLORER
+// ══════════════════════════════════════════════════
+function populateSelects() {
+  const depts = Object.keys(POP_DATA).sort();
+  [document.getElementById('dept-select'), document.getElementById('inp-dept')].forEach(sel => {
+    depts.forEach(name => {
+      const opt = document.createElement('option');
+      opt.value = name; opt.textContent = name;
+      sel.appendChild(opt.cloneNode(true));
+    });
+  });
+}
+
+function calcCosto(d) {
+  return (d.ninos_0_4 * CDI_COST + d.adultos_65plus * CENTRO_COST) * 12 / 1e12;
+}
+
+function updateDept() {
+  const name = document.getElementById('dept-select').value;
+  if (!name || !POP_DATA[name]) return;
+
+  const pop = POP_DATA[name];
+  const iveKey = name === 'Bogotá, D.C.' ? 'Bogotá' : name;
+  const iveD = IVE_DATA.find(x => x.d === iveKey);
+
+  // IVE PANEL
+  const ivePanel = document.getElementById('ive-panel');
+  if (iveD) {
+    const color = QC[iveD.q] || '#C96B1A';
+    ivePanel.innerHTML = `
+      <div class="ive-top">
+        <div class="ive-name">${name}</div>
+        <div class="ive-badge ${QB[iveD.q] || 'bt'}">${iveD.q}</div>
+      </div>
+      <div class="ive-score-row">
+        <div class="ive-score-block">
+          <div class="ive-score-lbl">IVE</div>
+          <div class="ive-score-num">${iveD.ive.toFixed(1)}</div>
+          <div class="ive-score-sub">de 100</div>
+        </div>
+        <div class="ive-score-block">
+          <div class="ive-score-lbl">Pob. 60+</div>
+          <div class="ive-score-num">${iveD.p60.toFixed(1)}%</div>
+          <div class="ive-score-sub">actual</div>
+        </div>
+      </div>
+      <div class="ive-bars">
+        <div class="ive-bar-item">
+          <div class="ive-bar-head">
+            <span class="ive-bar-name">Presión demográfica</span>
+            <span class="ive-bar-val">${iveD.subA.toFixed(1)} / 100</span>
+          </div>
+          <div class="ive-bar-track"><div class="ive-bar-fill" style="width:${iveD.subA}%;background:${color}"></div></div>
+        </div>
+        <div class="ive-bar-item">
+          <div class="ive-bar-head">
+            <span class="ive-bar-name">Déficit de capacidad</span>
+            <span class="ive-bar-val">${iveD.subB.toFixed(1)} / 100</span>
+          </div>
+          <div class="ive-bar-track"><div class="ive-bar-fill" style="width:${iveD.subB}%;background:var(--ink3)"></div></div>
+        </div>
+        <div class="ive-bar-item">
+          <div class="ive-bar-head">
+            <span class="ive-bar-name">Cobertura contributiva</span>
+            <span class="ive-bar-val">${iveD.cot.toFixed(0)} cotizantes / 1.000 hab.</span>
+          </div>
+          <div class="ive-bar-track"><div class="ive-bar-fill" style="width:${Math.min(iveD.cot/8,100)}%;background:var(--teal)"></div></div>
+        </div>
+      </div>
+      <p class="ive-insight">Los departamentos con mayor presión demográfica según el IVE son exactamente los que concentrarán la mayor carga de cuidado en las próximas décadas. El cruce entre ambos instrumentos permite anticipar dónde el colapso del sistema informal será más costoso para el Estado.</p>
+    `;
+  } else {
+    ivePanel.innerHTML = `<p class="ive-placeholder">No hay datos del IVE disponibles para este departamento.</p>`;
+  }
+
+  // PROJECTION PANEL
+  const projContent = document.getElementById('proj-content');
+  document.getElementById('proj-placeholder').style.display = 'none';
+  projContent.style.display = 'block';
+
+  const yrs = ['2025','2035','2050'];
+  const labels = ['2025 · Hoy','2035 · En 10 años','2050 · Horizonte'];
+
+  projContent.innerHTML = yrs.map((yr, i) => {
+    const d = pop[yr];
+    const costo = calcCosto(d);
+    return `
+      ${i > 0 ? '<div class="proj-yr-sep"></div>' : ''}
+      <div class="proj-yr-label">${labels[i]}</div>
+      <div class="proj-yr-rows">
+        <div class="proj-yr-row">
+          <span class="proj-yr-row-lbl">Mujeres 20 a 59 años</span>
+          <span class="proj-yr-row-val">${fmtK(d.muj_20_59)}</span>
+        </div>
+        <div class="proj-yr-row">
+          <span class="proj-yr-row-lbl">Niños menores de 5 años</span>
+          <span class="proj-yr-row-val">${fmtK(d.ninos_0_4)}</span>
+        </div>
+        <div class="proj-yr-row">
+          <span class="proj-yr-row-lbl">Adultos mayores de 65</span>
+          <span class="proj-yr-row-val accent">${fmtK(d.adultos_65plus)}</span>
+        </div>
+      </div>
+      <div class="proj-cost-block">
+        <div class="proj-cost-lbl">Costo de reemplazo estatal</div>
+        <div class="proj-cost-num">$${costo.toFixed(2)} bill.</div>
+      </div>
+    `;
+  }).join('');
+
+  // Animar barras del IVE
+  animateIveBars();
+}
+
+// ══════════════════════════════════════════════════
+// PROJ CHART (D3)
+// ══════════════════════════════════════════════════
+function buildChart() {
+  const data = [
+    {year:'2025', ninos:3.69, adultos:5.50},
+    {year:'2035', ninos:3.08, adultos:7.52},
+    {year:'2050', ninos:2.29, adultos:10.30}
+  ];
+  const container = document.getElementById('proj-chart').parentElement;
+  const W = container.offsetWidth || 700;
+  const H = 260, M = {top:20, right:20, bottom:36, left:52};
+  const w = W - M.left - M.right, h = H - M.top - M.bottom;
+
+  const svg = d3.select('#proj-chart').attr('width',W).attr('height',H);
+  const g = svg.append('g').attr('transform',`translate(${M.left},${M.top})`);
+
+  const x = d3.scalePoint().domain(['2025','2035','2050']).range([0,w]).padding(0.4);
+  const y = d3.scaleLinear().domain([0,12]).range([h,0]);
+
+  g.selectAll('.gl').data(y.ticks(6)).enter().append('line')
+    .attr('x1',0).attr('x2',w).attr('y1',d=>y(d)).attr('y2',d=>y(d))
+    .attr('stroke','rgba(24,22,15,0.06)').attr('stroke-width',1);
+
+  const areaN = d3.area().x(d=>x(d.year)).y0(h).y1(d=>y(d.ninos)).curve(d3.curveCatmullRom);
+  const areaA = d3.area().x(d=>x(d.year)).y0(h).y1(d=>y(d.adultos)).curve(d3.curveCatmullRom);
+  const lineN = d3.line().x(d=>x(d.year)).y(d=>y(d.ninos)).curve(d3.curveCatmullRom);
+  const lineA = d3.line().x(d=>x(d.year)).y(d=>y(d.adultos)).curve(d3.curveCatmullRom);
+
+  g.append('path').datum(data).attr('fill','rgba(201,107,26,0.1)').attr('d',areaN);
+  g.append('path').datum(data).attr('fill','rgba(184,50,50,0.12)').attr('d',areaA);
+  g.append('path').datum(data).attr('fill','none').attr('stroke','#C96B1A').attr('stroke-width',2.5).attr('d',lineN);
+  g.append('path').datum(data).attr('fill','none').attr('stroke','#B83232').attr('stroke-width',2.5).attr('d',lineA);
+
+  data.forEach(d => {
+    g.append('circle').attr('cx',x(d.year)).attr('cy',y(d.ninos)).attr('r',5).attr('fill','#C96B1A');
+    g.append('circle').attr('cx',x(d.year)).attr('cy',y(d.adultos)).attr('r',5).attr('fill','#B83232');
+    g.append('text').attr('x',x(d.year)+9).attr('y',y(d.ninos)-5)
+      .attr('font-family','DM Mono,monospace').attr('font-size',11).attr('fill','#C96B1A')
+      .text(d.ninos.toFixed(2)+'M');
+    g.append('text').attr('x',x(d.year)+9).attr('y',y(d.adultos)-5)
+      .attr('font-family','DM Mono,monospace').attr('font-size',11).attr('fill','#B83232')
+      .text(d.adultos.toFixed(2)+'M');
+  });
+
+  g.append('g').attr('transform',`translate(0,${h})`)
+    .call(d3.axisBottom(x).tickSize(0))
+    .call(g=>g.select('.domain').attr('stroke','rgba(24,22,15,0.15)'))
+    .call(g=>g.selectAll('text').attr('font-family','DM Mono,monospace').attr('font-size',12).attr('fill','#5C5749').attr('dy',14));
+
+  g.append('g')
+    .call(d3.axisLeft(y).ticks(5).tickFormat(d=>d+'M'))
+    .call(g=>g.select('.domain').remove())
+    .call(g=>g.selectAll('text').attr('font-family','DM Mono,monospace').attr('font-size',11).attr('fill','#5C5749'));
+
+  const leg = svg.append('g').attr('transform',`translate(${M.left+10},${M.top+6})`);
+  leg.append('rect').attr('width',14).attr('height',3).attr('y',-1).attr('fill','#B83232');
+  leg.append('text').attr('x',20).attr('y',3).attr('font-family','DM Mono,monospace').attr('font-size',11).attr('fill','#2E2B22').text('Adultos 65+');
+  leg.append('rect').attr('width',14).attr('height',3).attr('y',-1).attr('x',120).attr('fill','#C96B1A');
+  leg.append('text').attr('x',140).attr('y',3).attr('font-family','DM Mono,monospace').attr('font-size',11).attr('fill','#2E2B22').text('Niños 0 a 4');
+}
+
+// ══════════════════════════════════════════════════
+// METHODOLOGY TOGGLE
+// ══════════════════════════════════════════════════
+function toggleMeto() {
+  const body = document.getElementById('meto-body');
+  const icon = document.getElementById('meto-icon');
+  const open = body.classList.toggle('open');
+  icon.textContent = open ? 'Cerrar ▲' : 'Ver nota ▼';
+}
+
+// ══════════════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════════════
+window.addEventListener('load', () => {
+  populateSelects();
+  buildChart();
+  ['cuidado','alimentos','limpieza','compras','years'].forEach(id => syncRange(id));
+  initAnimations();
+});
+
+// ══════════════════════════════════════════════════
+// ANIMACIONES DE SCROLL
+// ══════════════════════════════════════════════════
+function initAnimations() {
+  // Registrar elementos para fade-up al entrar en viewport
+  const animTargets = [
+    // Sección El Problema
+    '.ctx-cell',
+    // Acto I: preguntas de la calculadora
+    '.question-block',
+    // Acto II: bloques grandes y equivalencias
+    '.big-block', '.equiv-item', '.cbar-item',
+    // Acto III
+    '.force-cell', '.pt-cell',
+    // General
+    '.sec-kicker', 'h2',
+  ];
+
+  const allEls = document.querySelectorAll(
+    '.ctx-cell, .question-block, .big-block, .equiv-item, .force-cell, .pt-cell, .proj-totals'
+  );
+
+  allEls.forEach((el, i) => {
+    el.classList.add('anim-ready');
+    const delay = (i % 4);
+    if (delay) el.classList.add(`delay-${delay}`);
+  });
+
+  // Barras: guardar el ancho final como CSS var antes de forzarlo a 0
+  document.querySelectorAll('.cbar-fill').forEach(bar => {
+    const w = bar.style.width;
+    bar.style.setProperty('--bar-w', w);
+  });
+
+  // IntersectionObserver para elementos fade-up
+  const fadeObs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('anim-in');
+        fadeObs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.anim-ready').forEach(el => fadeObs.observe(el));
+
+  // IntersectionObserver para barras
+  const barObs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        // Pequeño delay para que el usuario vea el arranque
+        setTimeout(() => entry.target.classList.add('bar-in'), 120);
+        barObs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+
+  document.querySelectorAll('.cbar-fill').forEach(bar => barObs.observe(bar));
+}
+
+// Animar IVE bars cuando se renderizan
+function animateIveBars() {
+  setTimeout(() => {
+    document.querySelectorAll('.ive-bar-fill').forEach(bar => {
+      const w = bar.style.width;
+      bar.style.setProperty('--bar-w', w);
+      bar.style.width = '0';
+      requestAnimationFrame(() => {
+        setTimeout(() => bar.classList.add('bar-in'), 50);
+      });
+    });
+  }, 100);
+}
+</script>
+</body>
+</html>
